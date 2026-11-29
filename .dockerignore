@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.development
+.env.production
+.git
+google-vision-key.json
+src/utils/jwtCreate.js
+seed.js
+.gitignore
+npm-debug.log
+Dockerfile
+.dockerignore
+Jenkinsfile
+README.md
