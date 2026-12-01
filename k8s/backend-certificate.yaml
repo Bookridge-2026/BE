@@ -1,0 +1,8 @@
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: bookridge-backend-cert
+  namespace: bookridge
+spec:
+  domains:
+    - bookridge-api.flowalpha.store
