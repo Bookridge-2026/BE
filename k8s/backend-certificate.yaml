@@ -5,4 +5,4 @@ metadata:
   namespace: bookridge
 spec:
   domains:
-    - bookridge-api.flowalpha.store
+    - api-gke.bookridge.site

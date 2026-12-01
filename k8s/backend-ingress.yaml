@@ -9,7 +9,7 @@ metadata:
     networking.gke.io/managed-certificates: "bookridge-backend-cert"
 spec:
   rules:
-    - host: bookridge-api.flowalpha.store
+    - host: api-gke.bookridge.site
       http:
         paths:
           - path: /
