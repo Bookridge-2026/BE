@@ -6,3 +6,5 @@ node_modules/
 google-vision-key.json
 src/utils/jwtCreate.js
 seed.js
+# Kubernetes local secrets
+.env.k8s
