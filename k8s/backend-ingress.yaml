@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bookridge-backend-ingress
+  namespace: bookridge
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    kubernetes.io/ingress.global-static-ip-name: "bookridge-backend-ip"
+    networking.gke.io/managed-certificates: "bookridge-backend-cert"
+spec:
+  rules:
+    - host: api-gke.bookridge.site
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bookridge-backend-service
+                port:
+                  number: 80

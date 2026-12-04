@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookridge-backend
+  namespace: bookridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookridge-backend
+  template:
+    metadata:
+      labels:
+        app: bookridge-backend
+    spec:
+
+      containers:
+        - name: bookridge-backend
+          image: kit3at/bookridge-backend:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 3000
+
+          envFrom:
+            - configMapRef:
+                name: bookridge-backend-config
+            - secretRef:
+                name: bookridge-backend-secret
+
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: bookridge-mysql-secret
+                  key: DB_USER
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: bookridge-mysql-secret
+                  key: DB_PASSWORD
+
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /var/secrets/google/credentials.json
+
+          volumeMounts:
+            - name: google-ocr-credentials
+              mountPath: /var/secrets/google
+              readOnly: true
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          startupProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 5
+            failureThreshold: 30
+
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 10
+
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 15
+
+      volumes:
+        - name: google-ocr-credentials
+          secret:
+            secretName: bookridge-ocr-secret

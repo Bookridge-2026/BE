@@ -12,3 +12,5 @@ Dockerfile
 .dockerignore
 Jenkinsfile
 README.md
+# Kubernetes local secrets
+.env.k8s
