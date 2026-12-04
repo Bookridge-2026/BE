@@ -41,6 +41,14 @@ spec:
                   name: bookridge-mysql-secret
                   key: DB_PASSWORD
 
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /var/secrets/google/credentials.json
+
+          volumeMounts:
+            - name: google-ocr-credentials
+              mountPath: /var/secrets/google
+              readOnly: true
+
           resources:
             requests:
               cpu: "100m"
@@ -64,3 +72,8 @@ spec:
             tcpSocket:
               port: 3000
             periodSeconds: 15
+
+      volumes:
+        - name: google-ocr-credentials
+          secret:
+            secretName: bookridge-ocr-secret

@@ -13,4 +13,4 @@ data:
   AWS_REGION: "ap-northeast-2"
   AWS_S3_BUCKET: "bookridge"
   FRONTEND_URL: "https://bookridge-sswu.vercel.app"
-  GOOGLE_CALLBACK_URL: "https://api.flowalpha.store/api/oauth2/callback/google"
+  GOOGLE_CALLBACK_URL: "https://api-gke.bookridge.site/api/oauth2/callback/google"
