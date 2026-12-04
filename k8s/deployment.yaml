@@ -23,8 +23,6 @@ spec:
             - containerPort: 3000
 
           envFrom:
-            - configMapRef:
-                name: bookridge-backend-config
             - secretRef:
                 name: bookridge-backend-secret
 
@@ -43,6 +41,26 @@ spec:
 
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: /var/secrets/google/credentials.json
+            - name: PORT
+              value: "3000"
+            - name: NODE_ENV
+              value: "production"
+            - name: DB_HOST
+              value: "mysql-client"
+            - name: DB_NAME
+              value: "bookridge"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: AWS_REGION
+              value: "ap-northeast-2"
+            - name: AWS_S3_BUCKET
+              value: "bookridge"
+            - name: FRONTEND_URL
+              value: "https://bookridge-sswu.vercel.app"
+            - name: GOOGLE_CALLBACK_URL
+              value: "https://api-gke.bookridge.site/api/oauth2/callback/google"
 
           volumeMounts:
             - name: google-ocr-credentials
@@ -77,3 +95,23 @@ spec:
         - name: google-ocr-credentials
           secret:
             secretName: bookridge-ocr-secret
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bookridge-backend-service
+  namespace: bookridge
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "bookridge-backend-config"}'
+spec:
+  type: ClusterIP
+  selector:
+    app: bookridge-backend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      protocol: TCP

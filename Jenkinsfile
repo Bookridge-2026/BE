@@ -25,5 +25,19 @@ node {
                 app.push("latest")
             }
         }
+	stage('Deploy to GKE') {
+            sh "sed -i 's/bookridge-backend:latest/bookridge-backend:${env.BUILD_NUMBER}/g' k8s/deployment.yaml"
+            withEnv([
+                'PROJECT_ID=project-6fe540a4-9a30-4356-8ef',
+                'CLUSTER_NAME=bookridge-gke',
+                'LOCATION=asia-northeast3-a'
+            ]) {
+                sh '''
+                  gcloud container clusters get-credentials $CLUSTER_NAME --zone $LOCATION --project $PROJECT_ID
+                  kubectl apply -f k8s/deployment.yaml
+                  kubectl rollout status deployment/bookridge-backend -n bookridge --timeout=300s
+                '''
+            }
+        }
     }
 }
