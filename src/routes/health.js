@@ -30,7 +30,7 @@ const router = express.Router();
  *                   type: string
  *                   example: cicd-demo-v1
  *       500:
- *         description: 서버 내부 오류
+ *         description: 서버 내부 오류 발생
  */
 router.get('/', (req, res) => {
     res.json({
