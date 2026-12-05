@@ -4,7 +4,7 @@ metadata:
   name: bookridge-backend
   namespace: bookridge
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: bookridge-backend
