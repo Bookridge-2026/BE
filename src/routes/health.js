@@ -26,11 +26,17 @@ const router = express.Router();
  *                 status:
  *                   type: string
  *                   example: ok
+ *                 version:
+ *                   type: string
+ *                   example: cicd-demo-v1
  *       500:
  *         description: 서버 내부 오류
  */
 router.get('/', (req, res) => {
-    res.json({ status: 'ok' });
+    res.json({
+        status: 'ok',
+        version: 'cicd-demo-v1'
+    });
 });
 
 module.exports = router;
