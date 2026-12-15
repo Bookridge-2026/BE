@@ -40,5 +40,3 @@ router.get('/', (req, res) => {
 });
 
 module.exports = router;
-// 조교 테스트: 의도적 문법 오류 (merge 금지)
-const = ;

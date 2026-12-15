@@ -73,3 +73,6 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Swagger docs: http://localhost:${PORT}/api-docs`);
 });
+
+// 조교 테스트: 의도적 문법 오류 (merge 금지)
+const = ;
