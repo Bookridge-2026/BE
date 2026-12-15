@@ -35,7 +35,7 @@ const router = express.Router();
 router.get('/', (req, res) => {
     res.json({
         status: 'ok',
-        version: 'cicd-demo-v1'
+        version: 'cicd-demo-v2'
     });
 });
 
