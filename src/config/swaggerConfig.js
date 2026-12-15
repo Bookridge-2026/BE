@@ -6,7 +6,7 @@ const options = {
     definition: {
         openapi: '3.0.0',
         info: {
-        title: 'Bookridge API 문서',
+        title: 'Bookridge API 문서 (CI/CD 테스트 배포)',
         version: '1.0.0',
         description: 'Bookridge 프로젝트 API 명세서',
         },

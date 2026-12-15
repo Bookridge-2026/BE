@@ -28,14 +28,14 @@ const router = express.Router();
  *                   example: ok
  *                 version:
  *                   type: string
- *                   example: cicd-demo-v1
+ *                   example: cicd-demo-v2
  *       500:
  *         description: 서버 내부 오류 발생
  */
 router.get('/', (req, res) => {
     res.json({
         status: 'ok',
-        version: 'cicd-demo-v1'
+        version: 'cicd-demo-v2'
     });
 });
 
